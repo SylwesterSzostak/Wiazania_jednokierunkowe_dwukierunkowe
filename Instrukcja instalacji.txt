@@ -1,0 +1,94 @@
+ANGULAR – INSTALACJA I UTWORZENIE PROJEKTU
+
+1. INSTALACJA ANGULAR CLI
+
+1. Zainstaluj Node.js w wersji LTS ze strony:
+   https://nodejs.org
+
+2. Otwórz CMD (Wiersz polecenia).
+
+3. Sprawdź, czy Node.js i npm są zainstalowane:
+
+   node -v
+   npm -v
+
+4. Zainstaluj Angular CLI:
+
+   npm install -g @angular/cli
+
+5. Sprawdź instalację:
+
+   ng version
+
+
+2. UTWORZENIE NOWEGO PROJEKTU
+
+W CMD wpisz polecenie:
+
+   ng new --minimal nazwa_projektu
+
+Po utworzeniu projektu przejdź do jego katalogu:
+
+   cd nazwa_projketu
+
+
+3. URUCHOMIENIE PROJEKTU
+
+Wpisz polecenie:
+
+   ng serve
+
+Projekt zostanie uruchomiony w przeglądarce. Domyślny adres:
+
+   http://localhost:4200
+
+Aby zatrzymać serwer, naciśnij Ctrl + C w oknie CMD.
+
+
+4. PRZYGOTOWANIE PLIKÓW APLIKACJI
+
+Otwórz folder projektu w Visual Studio Code.
+
+Przejdź do katalogu:
+
+   src/app
+
+Przygotuj trzy pliki:
+
+- app.ts  – kod TypeScript, czyli właściwości i metody komponentu.
+- app.html – kod HTML, czyli wygląd i zawartość strony.
+- app.css – style CSS, czyli formatowanie strony.
+
+Jeżeli pliki już istnieją, podmień ich zawartość. Jeżeli któregoś brakuje, utwórz go w katalogu src/app.
+
+
+ZAWARTOŚĆ PLIKU app.ts
+
+   import { Component } from '@angular/core';
+
+   @Component({
+     selector: 'app-root',
+     standalone: true,
+     templateUrl: './app.html',
+     styleUrl: './app.css'
+   })
+   export class App {
+
+   }
+
+
+ZAWARTOŚĆ PLIKU app.html
+
+   <h1>Moja aplikacja Angular</h1>
+   <p>Witaj w moim projekcie!</p>
+
+
+ZAWARTOŚĆ PLIKU app.css
+
+   //wg zaleceń
+
+
+UWAGA:
+Nie usuwaj pliku main.ts. Odpowiada on za uruchomienie aplikacji.
+
+Po zapisaniu zmian Angular automatycznie odświeży stronę w przeglądarce.

@@ -1,0 +1,50 @@
+<h1>{{ tytul }}</h1>
+
+<h2>1. Interpolacja</h2>
+
+<!-- ZMIENIONE: imię i nazwisko pobieramy teraz z obiektu osoba -->
+<p>{{ powitanie }} {{ osoba.imie }} {{ osoba.nazwisko }}</p>
+<p>{{ powitanie.toUpperCase() }}</p>
+<p>Różnica 12 - 4 wynosi: {{ 12 - 4 }}</p>
+
+<h2>2. Wiązanie właściwości</h2>
+
+<!-- ZMIENIONE: adres zdjęcia znajduje się teraz w obiekcie osoba -->
+<img [src]="osoba.zdjecie" alt="Zdjęcie Tadeusza">
+
+<h2>3. Wiązanie stylów</h2>
+
+<p
+  [style.background-color]="kolor"
+  [style.text-align]="wyrownanie"
+>
+  Nazywam się {{ osoba.imie }} {{ osoba.nazwisko }}
+</p>
+
+<h2>4. Wiązanie klas CSS</h2>
+
+<img
+  [src]="osoba.zdjecie"
+  [class.zdjecie]="aktywna"
+  alt="Zdjęcie Tadeusza"
+>
+
+<h2>5. Wiązanie zdarzeń</h2>
+
+<button type="button" (click)="zmienKolor()">
+  Zmień kolor tła
+</button>
+
+<h2>6. Wiązanie dwukierunkowe</h2>
+
+<!-- NOWE: ngModel synchronizuje pole formularza z osoba.nazwisko -->
+<label for="nazwisko">Zmień nazwisko:</label>
+<input
+  id="nazwisko"
+  type="text"
+  name="nazwisko"
+  [(ngModel)]="osoba.nazwisko"
+>
+
+<!-- NOWE: wyświetlamy aktualną wartość nazwiska -->
+<p>Aktualne nazwisko: {{ osoba.nazwisko }}</p>
